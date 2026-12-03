@@ -1,0 +1,21 @@
+run_model,condition,concentration_virtual_nM,peak_percent_reference
+competitive,Reference agonist,0.1,0.522
+competitive,Reference agonist,0.3,1.803
+competitive,Reference agonist,1,6.755
+competitive,Reference agonist,3,20.221
+competitive,Reference agonist,10,50.000
+competitive,Reference agonist,30,77.772
+competitive,Reference agonist,100,93.245
+competitive,Reference agonist,300,97.971
+competitive,Reference agonist,1000,99.478
+competitive,Reference agonist,3000,99.850
+competitive,With competitive antagonist,0.1,0.114
+competitive,With competitive antagonist,0.3,0.399
+competitive,With competitive antagonist,1,1.557
+competitive,With competitive antagonist,3,5.243
+competitive,With competitive antagonist,10,17.918
+competitive,With competitive antagonist,30,43.303
+competitive,With competitive antagonist,100,75.083
+competitive,With competitive antagonist,300,91.337
+competitive,With competitive antagonist,1000,97.652
+competitive,With competitive antagonist,3000,99.318
