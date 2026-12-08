@@ -31,5 +31,18 @@ class AnalyzerTests(unittest.TestCase):
         self.assertTrue(math.isclose(row.ec50_virtual_nm,10))
 
 
+    def test_mixed_models_are_rejected(self):
+        head = ",".join(FIELDS) + "\n"
+        with self.assertRaisesRegex(ValueError, "do not mix different models"):
+            load_export(io.StringIO(head + "graded,A,1,10\ncompetitive,B,10,20\n"))
+
+    def test_missing_estimates_do_not_become_zero_ratios(self):
+        head = ",".join(FIELDS) + "\n"
+        result = analyze(io.StringIO(head + "graded,A,1,10\ngraded,B,10,20\n"))
+        self.assertIsNone(result["second_to_first_ec50_ratio"])
+        self.assertEqual([row["condition"] for row in result["conditions"]], ["A", "B"])
+        self.assertTrue(all(row["ec50_virtual_nm"] is None for row in result["conditions"]))
+
+
 if __name__ == "__main__":
     unittest.main()
