@@ -31,7 +31,7 @@ class Estimate:
 
 
 def load_export(stream: TextIO) -> tuple[str, dict[str, list[Observation]]]:
-    reader = csv.DictReader(stream)
+    reader = csv.DictReader(stream, strict=True)
     if reader.fieldnames != list(FIELDS):
         raise ValueError("Expected the four-column ChromatoLab acquisition export.")
     model = ""
