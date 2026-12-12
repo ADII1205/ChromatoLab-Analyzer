@@ -1,3 +1,4 @@
+import csv
 import io
 import math
 from pathlib import Path
@@ -6,6 +7,11 @@ from analyzer import analyze, load_export, estimate, Observation, FIELDS
 
 
 class AnalyzerTests(unittest.TestCase):
+    def test_rejects_unclosed_final_quote(self):
+        data = ",".join(FIELDS) + '\ngraded,sample,1,"25'
+        with self.assertRaises(csv.Error):
+            load_export(io.StringIO(data))
+
     def test_fixture_detects_rightward_shift(self):
         with Path("examples/competitive.csv").open() as stream:
             result = analyze(stream)
