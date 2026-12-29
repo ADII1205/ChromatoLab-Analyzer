@@ -17,6 +17,8 @@ The CSV header must be exactly:
 run_model,condition,concentration_virtual_nM,peak_percent_reference
 ```
 
+Input files are read as UTF-8, and an optional UTF-8 byte-order mark (BOM) is accepted.
+
 Use one model per file (`graded`, `competitive`, or `partial`), at most 10,000 observations, a nonempty condition label, concentrations between 0.01 and 100,000 virtual nM, and responses between 0 and 105 percent. Invalid files return exit status 2 and an error on stderr.
 
 The JSON output includes `training_only`, `model`, and a `conditions` array with observation counts, observed extrema, estimated midpoint (`ec50_virtual_nm`), and a `reason`. A null midpoint is a valid result when coverage is insufficient or the crossing is ambiguous; it is not zero. `second_to_first_ec50_ratio` is only present as a numeric value when exactly two conditions both have estimates, in first-appearance order in the CSV.
